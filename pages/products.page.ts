@@ -3,7 +3,8 @@ import { Locator, Page } from '@playwright/test';
 export class ProductsPage {
   private page: Page;
   public productsHeader: Locator;
-  private searchField: Locator;
+  public searchedProductsHeader: Locator;
+  public searchField: Locator;
   private submitSearch: Locator;
   public cartModal: Locator;
   public viewCartModalLink: Locator;
@@ -13,6 +14,7 @@ export class ProductsPage {
   constructor(page: Page) {
     this.page = page;
     this.productsHeader = page.getByRole('heading', { name: 'All Products' });
+    this.searchedProductsHeader = page.getByRole('heading', { name: 'Searched Products' });
     this.searchField = page.getByPlaceholder('Search Product');
     this.submitSearch = page.locator('#submit_search');
     this.cartModal = page.locator('#cartModal');

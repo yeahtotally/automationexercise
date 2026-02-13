@@ -12,7 +12,9 @@ test.describe('Product tests', () => {
     productsPage,
   }) => {
     await expect(productsPage.productsHeader).toBeVisible();
+    await expect(productsPage.searchField).toBeVisible();
     await productsPage.searchProduct('green');
+    await expect(productsPage.searchedProductsHeader).toBeVisible();
     const searchResults = productsPage.getSearchResults();
     await expect(searchResults).toHaveCount(3);
     for (const product of await searchResults.all()) {
@@ -29,6 +31,7 @@ test.describe('Product tests', () => {
     await expect(productsPage.viewCartModalLink).toBeVisible();
     await expect(productsPage.continueShoppingButton).toBeVisible();
     await productsPage.continueShopping();
+    await expect(productsPage.cartModal).not.toBeVisible();
 
     await productsPage.addProductToCart(TEST_DATA.products.winterTop.title);
     await productsPage.continueShopping();
