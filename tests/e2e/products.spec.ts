@@ -95,4 +95,18 @@ test.describe('Product tests', () => {
       viewCartPage.getProductTableRow(TEST_DATA.products.stylishDress.title)
     ).toBeVisible();
   });
+
+  test('[AU-6] Products - Should add product to cart and verify new price', async ({
+    page,
+    productsPage,
+    viewCartPage,
+  }) => {
+    await productsPage.addProductToCart(TEST_DATA.products.menTshirt.title);
+    await productsPage.viewCartFromModal();
+    await expect(page).toHaveURL(/view_cart/);
+
+    await expect(viewCartPage.getProductPrice(TEST_DATA.products.menTshirt.title)).toHaveText(
+      'Rs. 600'
+    );
+  });
 });
